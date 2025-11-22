@@ -1,149 +1,202 @@
-import React from "react";
+import React from 'react';
 import { Link } from "react-router-dom";
 import './App.css';
 
-export default function Hotel6() {
+export default function Hotel1() {
+  const hotelData = {
+    name: "La Cigale",
+    location: "Hammamet, Tunisie",
+    phone: "+216 72 280 000",
+    address: "Station Touristique Yasmine Hammamet, 8050 Hammamet, Tunisie",
+    images: [
+      "https://image.resabooking.com/images/image_panoramique/La_Cigale_2.jpg", 
+      "https://image.resabooking.com/images/hotel/La_Cigale_4.jpg", 
+      "https://image.resabooking.com/images/hotel/La_Cigale_7.jpg",
+      "https://image.resabooking.com/images/hotel/La_Cigale_8.jpg"
+    ],
+    roomTypes: [
+      "Premium Double Room",
+      "Premium Triple Room", 
+      "Premium Family Room",
+      "Premium Room"
+    ]
+  };
+
   return (
-    <div className="font-sans text-gray-800 bg-white">
-      <header className="bg-gradient-to-r from-blue-900 to-blue-700 text-white py-8 px-4 shadow-xl">
-        <div className="max-w-7xl mx-auto">
-          <div className="flex flex-col md:flex-row justify-between items-start md:items-center">
-            <div>
-              <h1 className="text-3xl md:text-4xl font-bold tracking-tight">Royal Azur Hotel Thalassa</h1>
-              <p className="text-blue-200 mt-2 text-sm md:text-base">Hammamet, Tunisie - Station touristique</p>
+    <div className="min-h-screen bg-white font-sans text-gray-800">
+      {/* Header */}
+      <header className="bg-gradient-to-r from-blue-900 to-blue-700 text-white shadow-2xl">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+          <div className="flex flex-col lg:flex-row justify-between items-start lg:items-center space-y-6 lg:space-y-0">
+            <div className="flex-1">
+              <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight mb-2">
+                {hotelData.name}
+              </h1>
+              <p className="text-blue-200 text-lg md:text-xl">
+                {hotelData.location} - Station touristique
+              </p>
             </div>
-            <div className="mt-4 md:mt-0 flex items-center bg-blue-800/50 px-4 py-2 rounded-full backdrop-blur-sm">
-              <img src="src/Image/phone.png" alt="Téléphone" className="w-5 h-5 mr-2 filter brightness-0 invert" />
-              <p className="font-medium">+216 72 280 000</p>
+            
+            <div className="bg-blue-800/50 backdrop-blur-sm px-6 py-3 rounded-full border border-blue-600/30">
+              <p className="font-semibold text-lg">{hotelData.phone}</p>
             </div>
           </div>
           
-          <nav className="mt-6">
-            <ul className="flex space-x-6 text-sm md:text-base">
-              <li>
-                <a href="#accueil" className="hover:text-blue-200 transition-colors duration-300 font-medium pb-1 border-b-2 border-transparent hover:border-blue-300">
-                  Accueil
-                </a>
-              </li>
-              <li>
-                <a href="#chambres" className="hover:text-blue-200 transition-colors duration-300 font-medium pb-1 border-b-2 border-transparent hover:border-blue-300">
-                  Chambres
-                </a>
-              </li>
-              <li>
-                <a href="#services" className="hover:text-blue-200 transition-colors duration-300 font-medium pb-1 border-b-2 border-transparent hover:border-blue-300">
-                  Services
-                </a>
-              </li>
+          {/* Navigation */}
+          <nav className="mt-8">
+            <ul className="flex flex-wrap space-x-8 text-base font-medium">
+              {["Accueil", "Chambres", "Services", "Contact"].map((item) => (
+                <li key={item}>
+                  <a 
+                    href={`#${item.toLowerCase()}`}
+                    className="text-white hover:text-blue-200 transition-colors duration-300 pb-2 border-b-2 border-transparent hover:border-blue-300"
+                  >
+                    {item}
+                  </a>
+                </li>
+              ))}
             </ul>
           </nav>
         </div>
       </header>
-      <section id="accueil" className="py-12 px-4 bg-gray-50">
-        <div className="max-w-7xl mx-auto">
-          <div className="text-center mb-10">
-            <h2 className="text-3xl font-bold text-gray-800 mb-2">Bienvenue au Royal Azur Hotel Thalassa</h2>
-            <div className="w-20 h-1 bg-blue-600 mx-auto"></div>
+
+      {/* Hero Gallery Section */}
+      <section id="accueil" className="py-16 bg-gray-50">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-12">
+            <h2 className="text-4xl font-bold text-gray-900 mb-4">
+              Bienvenue au {hotelData.name}
+            </h2>
+            <div className="w-24 h-1 bg-blue-600 mx-auto rounded-full"></div>
+            <p className="text-gray-600 text-lg mt-4 max-w-3xl mx-auto">
+              Découvrez l'excellence d'un hôtel 5 étoiles alliant luxe discret et authenticité tunisienne
+            </p>
           </div>
           
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6">
-            {[1, 2, 3, 4, 5].map(i => (
-              <div key={i} className="overflow-hidden rounded-xl shadow-lg group">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            {hotelData.images.map((image, index) => (
+              <div 
+                key={index} 
+                className="group overflow-hidden rounded-2xl shadow-lg transition-all duration-500 hover:shadow-2xl"
+              >
                 <img
-                  src={`src/Image/hotel6_${i}.jpg`}
-                  alt="Royal Azur Hotel Thalassa"
-                  className="w-full h-48 object-cover transition-transform duration-500 group-hover:scale-110"
+                  src={image}
+                  alt={`${hotelData.name} - Vue ${index + 1}`}
+                  className="w-full h-64 object-cover transition-transform duration-700 group-hover:scale-110"
+                  loading="lazy"
                 />
               </div>
             ))}
           </div>
         </div>
       </section>
-      <section id="chambres" className="py-14 px-4 bg-white">
-        <div className="max-w-4xl mx-auto">
-          <div className="mb-12">
-            <h2 className="text-3xl font-bold text-gray-800 mb-6">Services & Équipements</h2>
-            <div className="overflow-hidden rounded-xl shadow-xl mb-8">
-              <img 
-                src="src/Image/hotel1_6.png" 
-                alt="Chambre Standard" 
-                className="w-full h-auto object-cover transition-opacity duration-300 hover:opacity-90" 
-              />
+
+      {/* Services Section */}
+      <section id="chambres" className="py-20 bg-white">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-16">
+            <h2 className="text-4xl font-bold text-gray-900 mb-4">
+              Services & Équipements
+            </h2>
+            <div className="w-24 h-1 bg-blue-600 mx-auto rounded-full"></div>
+          </div>
+
+          <div className="space-y-12">
+            {/* Hébergement */}
+            <div className="bg-gradient-to-br from-gray-50 to-white p-8 rounded-2xl shadow-lg border border-gray-100">
+              <h3 className="text-2xl font-bold text-blue-800 mb-4">Hébergement</h3>
+              <h4 className="text-xl font-semibold text-gray-800 mb-4">
+                Découvrez l'Hôtel Royal Azur Thalassa
+              </h4>
+              <p className="text-gray-600 leading-relaxed text-lg">
+                L'Hôtel Royal Azur Thalassa propose une expérience tunisienne authentique à travers 
+                ses espaces à caractère culturel profond. Grâce à son emplacement unique, contemplez 
+                le coucher de soleil avec vue sur mer depuis notre piscine à débordement et profitez 
+                d'infrastructures d'une qualité exceptionnelle.
+              </p>
             </div>
 
-            <div className="space-y-8">
-              <div className="bg-gray-50 p-6 rounded-xl">
-                <h2 className="text-2xl font-semibold text-blue-800 mb-3">Hébergement</h2>
-                <h3 className="text-xl font-medium text-gray-700 mb-2">Découvrez l'Hôtel Royal Azur Thalassa</h3>
-                <p className="text-gray-600 leading-relaxed">
-                  L'Hôtel Royal Azur Thalassa propose une découverte Tunisienne à travers une déambulation dans ses
-                  espaces à caractère culturel profond. Grâce à son emplacement unique, contemplez le soleil se coucher
-                  avec vue sur mer depuis notre piscine à débordement et profitez d'infrastructures d'une qualité exceptionnelle.
-                </p>
-              </div>
+            {/* Emplacement */}
+            <div className="bg-gradient-to-br from-gray-50 to-white p-8 rounded-2xl shadow-lg border border-gray-100">
+              <h4 className="text-xl font-semibold text-gray-800 mb-4">
+                Emplacement Privilégié
+              </h4>
+              <p className="text-gray-600 leading-relaxed text-lg">
+                Situé à un kilomètre de la célèbre médina de Hammamet, dans un jardin méditerranéen 
+                dominant l'une des plus belles criques de sable fin du Cap Bon. À 1.3 km de la plage 
+                de Aziza et à 2.6 km de celle de Mrezga.
+              </p>
+            </div>
 
-              <div className="bg-gray-50 p-6 rounded-xl">
-                <h3 className="text-xl font-medium text-gray-700 mb-2">Emplacement de l'Hôtel Royal Azur Thalassa</h3>
-                <p className="text-gray-600 leading-relaxed">
-                  Situé à un kilomètre de la célèbre médina de Hammamet, dans un jardin méditerranéen dominant l'une des plus
-                  belles criques de sable fin du Cap Bon. À 1.3 km de la plage de Aziza et à 2.6 km de celle de Mrezga.
-                </p>
-              </div>
+            {/* Restauration */}
+            <div className="bg-gradient-to-br from-gray-50 to-white p-8 rounded-2xl shadow-lg border border-gray-100">
+              <h4 className="text-xl font-semibold text-gray-800 mb-4">
+                Restauration & Bars
+              </h4>
+              <p className="text-gray-600 mb-6 text-lg">
+                Notre hôtel met à disposition de nos clients une expérience culinaire exceptionnelle :
+              </p>
+              <ul className="space-y-3 text-gray-600">
+                {[
+                  "Gastronomie Internationale en buffet",
+                  "Dîner Thématique avec 3 soirées par semaine (pêcheur, asiatique & oriental)",
+                  "Restaurant d'une capacité de 400 couverts",
+                  "La Kasbah : restaurant à la carte avec spécialité tunisienne"
+                ].map((item, index) => (
+                  <li key={index} className="flex items-start">
+                    <span className="text-blue-600 mr-3 mt-1">•</span>
+                    <span className="text-lg">{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
 
-              <div className="bg-gray-50 p-6 rounded-xl">
-                <h3 className="text-xl font-medium text-gray-700 mb-2">Restaurant et Bar</h3>
-                <p className="text-gray-600 mb-3">L'Hôtel Royal Azur Thalassa met à disposition de ses clients différents restaurants :</p>
-                <ul className="space-y-2 text-gray-600">
-                  <li className="flex items-start">
-                    <span className="text-blue-600 mr-2">•</span>
-                    Gastronomie Internationale en buffet
-                  </li>
-                  <li className="flex items-start">
-                    <span className="text-blue-600 mr-2">•</span>
-                    Dîner Thématique avec 3 soirées par semaine (pêcheur, asiatique & oriental)
-                  </li>
-                  <li className="flex items-start">
-                    <span className="text-blue-600 mr-2">•</span>
-                    Le restaurant est d'une capacité de 400 couverts
-                  </li>
-                  <li className="flex items-start">
-                    <span className="text-blue-600 mr-2">•</span>
-                    La Kasbah : restaurant à la carte avec spécialité tunisienne
-                  </li>
-                </ul>
-              </div>
-
-              <div className="bg-gray-50 p-6 rounded-xl">
-                <h3 className="text-xl font-medium text-gray-700 mb-2">Hébergement de l'Hôtel Royal Azur Thalassa</h3>
-                <p className="text-gray-600 mb-3">L'hôtel dispose de 116 Premium Rooms réparties comme suit :</p>
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  {['Premium Double Room', 'Premium Triple Room', 'Premium Family Room', 'Premium Room'].map((room, index) => (
-                    <div key={index} className="flex items-center bg-white p-3 rounded-lg shadow-sm border border-gray-100">
-                      <div className="w-3 h-3 bg-blue-500 rounded-full mr-3"></div>
-                      <span className="text-gray-700">{room}</span>
-                    </div>
-                  ))}
-                </div>
+            {/* Types de Chambres */}
+            <div className="bg-gradient-to-br from-gray-50 to-white p-8 rounded-2xl shadow-lg border border-gray-100">
+              <h4 className="text-xl font-semibold text-gray-800 mb-4">
+                Hébergement Premium
+              </h4>
+              <p className="text-gray-600 mb-6 text-lg">
+                L'hôtel dispose de 116 chambres Premium réparties comme suit :
+              </p>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                {hotelData.roomTypes.map((room, index) => (
+                  <div 
+                    key={index} 
+                    className="flex items-center bg-white p-4 rounded-xl shadow-sm border border-gray-200 hover:shadow-md transition-shadow duration-300"
+                  >
+                    <div className="w-4 h-4 bg-blue-500 rounded-full mr-4 flex-shrink-0"></div>
+                    <span className="text-gray-700 font-medium text-lg">{room}</span>
+                  </div>
+                ))}
               </div>
             </div>
           </div>
         </div>
       </section>
-      <section id="services" className="py-12 px-4 bg-gradient-to-r from-blue-800 to-blue-600">
-        <div className="max-w-4xl mx-auto">
+
+      {/* CTA Section */}
+      <section className="py-16 bg-gradient-to-r from-blue-800 to-blue-600">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-8">
+            <h3 className="text-3xl font-bold text-white mb-4">
+              Prêt pour une expérience inoubliable ?
+            </h3>
+            <p className="text-blue-100 text-xl">
+              Réservez dès maintenant votre séjour au {hotelData.name}
+            </p>
+          </div>
           <div className="flex flex-col sm:flex-row justify-center gap-6">
             <Link
               to="/reservation"
-              state={{ hotelName: "Royal Azur Hotel Thalassa" }}
-              className="inline-block bg-white text-blue-800 px-6 py-3 rounded-lg font-semibold text-center
-                         shadow-lg hover:bg-gray-100 hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1"
+              state={{ hotelName: hotelData.name }}
+              className="inline-flex items-center justify-center bg-white text-blue-800 px-8 py-4 rounded-xl font-bold text-lg shadow-2xl hover:bg-gray-50 hover:shadow-3xl transition-all duration-300 transform hover:-translate-y-1 min-w-[200px]"
             >
               Réserver Maintenant
             </Link>
             <Link
               to="/"
-              className="inline-block bg-transparent border-2 border-white text-white px-6 py-3 rounded-lg font-semibold text-center
-                         shadow-lg hover:bg-white/10 hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1"
+              className="inline-flex items-center justify-center bg-transparent border-2 border-white text-white px-8 py-4 rounded-xl font-bold text-lg shadow-2xl hover:bg-white/10 hover:shadow-3xl transition-all duration-300 transform hover:-translate-y-1 min-w-[200px]"
             >
               Retour à l'accueil
             </Link>
@@ -152,26 +205,12 @@ export default function Hotel6() {
       </section>
 
       {/* Footer */}
-      <footer className="bg-blue-900 text-white py-8">
-        <div className="max-w-7xl mx-auto px-4">
-          <div className="flex flex-col md:flex-row justify-between items-center">
-            <div className="mb-4 md:mb-0">
-              <h3 className="text-xl font-bold">Royal Azur Hotel Thalassa</h3>
-              <p className="text-blue-300">Hammamet, Tunisie</p>
-            </div>
-            <div className="flex space-x-6">
-              <a href="#" className="text-blue-300 hover:text-white transition-colors">
-                Politique de confidentialité
-              </a>
-              <a href="#" className="text-blue-300 hover:text-white transition-colors">
-                Conditions d'utilisation
-              </a>
-            </div>
+      <footer className="bg-blue-900 text-white pt-20 pb-8">
+          <div className="pt-8 border-t border-blue-800 text-center">
+            <p className="text-blue-300 text-lg">
+              &copy; {new Date().getFullYear()} {hotelData.name}. Tous droits réservés.
+            </p>
           </div>
-          <div className="mt-6 pt-6 border-t border-blue-800 text-center text-blue-300 text-sm">
-            &copy; 2025 Royal Azur Hotel Thalassa. Tous droits réservés.
-          </div>
-        </div>
       </footer>
     </div>
   );
